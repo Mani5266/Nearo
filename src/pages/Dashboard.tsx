@@ -11,7 +11,7 @@ import { hasValidCoordinates } from '@/lib/validation'
 import type { Realtor, Shoot } from '@/types'
 
 export default function Dashboard() {
-  const [realtors, setRealtors] = useState<Realtor[]>([])
+  const [reelsters, setReelsters] = useState<Realtor[]>([])
   const [shoots, setShoots] = useState<Shoot[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -19,17 +19,17 @@ export default function Dashboard() {
   useEffect(() => {
     let active = true
     Promise.all([fetchRealtors(), fetchShoots()])
-      .then(([r, s]) => { if (active) { setRealtors(r); setShoots(s) } })
+      .then(([r, s]) => { if (active) { setReelsters(r); setShoots(s) } })
       .catch((err) => { if (active) setError(err instanceof Error ? err.message : 'Could not load data.') })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
 
-  const active = realtors.filter((r) => r.is_active)
-  const withCoords = realtors.filter((r) => hasValidCoordinates(r.latitude, r.longitude))
+  const active = reelsters.filter((r) => r.is_active)
+  const withCoords = reelsters.filter((r) => hasValidCoordinates(r.latitude, r.longitude))
 
   const stats = [
-    { label: 'Active realtors', value: active.length },
+    { label: 'Active reelsters', value: active.length },
     { label: 'With coordinates', value: withCoords.length },
     { label: 'Total shoots', value: shoots.length },
   ]

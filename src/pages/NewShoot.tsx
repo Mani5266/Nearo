@@ -93,7 +93,7 @@ export default function NewShoot() {
         latitude: latitudeValue as number,
         longitude: longitudeValue as number,
       })
-      toast.success('Shoot created. Nearest realtors are ready.')
+      toast.success('Shoot created. Nearest reelsters are ready.')
       navigate(`/shoots/${shoot.id}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save the shoot.')
@@ -173,10 +173,10 @@ export default function NewShoot() {
               </div>
             )}
 
-            <p className="text-xs text-muted-foreground">All active realtors are listed nearest first. Distances are approximate straight-line distances, not driving distances.</p>
+            <p className="text-xs text-muted-foreground">All active reelsters are listed nearest first. Distances are approximate straight-line distances, not driving distances.</p>
             <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <Button type="button" variant="outline" className="w-full sm:w-auto" asChild><Link to="/">Cancel</Link></Button>
-              <Button type="submit" className="w-full sm:w-auto" disabled={submitting}>{submitting ? 'Saving…' : <><Search className="h-4 w-4" /> Find nearest realtors</>}</Button>
+              <Button type="submit" className="w-full sm:w-auto" disabled={submitting}>{submitting ? 'Saving…' : <><Search className="h-4 w-4" /> Find nearest reelsters</>}</Button>
             </div>
           </form>
         </CardContent>

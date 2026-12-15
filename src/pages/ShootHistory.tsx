@@ -15,7 +15,7 @@ import { AVAILABILITY_STATUSES, type Realtor, type Shoot, type ShootRealtorStatu
 
 export default function ShootHistory() {
   const [shoots, setShoots] = useState<Shoot[]>([])
-  const [realtors, setRealtors] = useState<Realtor[]>([])
+  const [reelsters, setReelsters] = useState<Realtor[]>([])
   const [statuses, setStatuses] = useState<ShootRealtorStatus[]>([])
   const [deleting, setDeleting] = useState<Shoot | null>(null)
   const [loading, setLoading] = useState(true)
@@ -26,7 +26,7 @@ export default function ShootHistory() {
     try {
       const [s, r, st] = await Promise.all([fetchShoots(), fetchRealtors(), fetchAllStatuses()])
       setShoots(s)
-      setRealtors(r)
+      setReelsters(r)
       setStatuses(st)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load shoot history.')
@@ -53,7 +53,7 @@ export default function ShootHistory() {
   const summaries = useMemo(() => {
     const map = new Map<string, { count: number; statuses: Record<string, number> }>()
     for (const shoot of shoots) {
-      const ids = new Set(rankNearbyRealtors(shoot, realtors).map((realtor) => realtor.id))
+      const ids = new Set(rankNearbyRealtors(shoot, reelsters).map((realtor) => realtor.id))
       const counts: Record<string, number> = {}
       for (const status of statuses) {
         if (status.shoot_id !== shoot.id || !ids.has(status.realtor_id)) continue
@@ -62,7 +62,7 @@ export default function ShootHistory() {
       map.set(shoot.id, { count: ids.size, statuses: counts })
     }
     return map
-  }, [shoots, realtors, statuses])
+  }, [shoots, reelsters, statuses])
 
   return (
     <div className="space-y-6">
@@ -101,7 +101,7 @@ export default function ShootHistory() {
                         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                       </div>
                       <div className="mt-3 flex flex-wrap items-center gap-2">
-                        <Badge variant="secondary"><ClipboardList className="mr-1 h-3 w-3" /> {nearbyCount} realtors</Badge>
+                        <Badge variant="secondary"><ClipboardList className="mr-1 h-3 w-3" /> {nearbyCount} reelsters</Badge>
                         {AVAILABILITY_STATUSES.filter((status) => counts[status]).map((status) => (
                           <Badge key={status} variant="outline">{status}: {counts[status]}</Badge>
                         ))}

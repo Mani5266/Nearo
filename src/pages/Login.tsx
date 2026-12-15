@@ -38,7 +38,7 @@ export default function Login() {
         <CardHeader className="space-y-2">
           <p className="eyebrow">Nearo · Field operations</p>
           <CardTitle className="text-3xl">Welcome back</CardTitle>
-          <CardDescription>Sign in to find the nearest realtors for a shoot.</CardDescription>
+          <CardDescription>Sign in to find the nearest reelsters for a shoot.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

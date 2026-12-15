@@ -18,7 +18,7 @@ import { AVAILABILITY_STATUSES, type AvailabilityStatus, type Realtor, type Shoo
 export default function SearchResults() {
   const { id = '' } = useParams()
   const [shoot, setShoot] = useState<Shoot | null>(null)
-  const [realtors, setRealtors] = useState<Realtor[]>([])
+  const [reelsters, setReelsters] = useState<Realtor[]>([])
   const [statuses, setStatuses] = useState<ShootRealtorStatus[]>([])
   const [notesById, setNotesById] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
@@ -31,7 +31,7 @@ export default function SearchResults() {
     try {
       const [s, r, st] = await Promise.all([fetchShoot(id), fetchRealtors(), fetchStatuses(id)])
       setShoot(s)
-      setRealtors(r)
+      setReelsters(r)
       setStatuses(st)
       setNotesById(Object.fromEntries(st.map((entry) => [entry.realtor_id, entry.notes ?? ''])))
     } catch (err) {
@@ -44,8 +44,8 @@ export default function SearchResults() {
   useEffect(() => { void load() }, [id])
 
   const results = useMemo(
-    () => (shoot ? rankNearbyRealtors(shoot, realtors, statuses) : []),
-    [shoot, realtors, statuses],
+    () => (shoot ? rankNearbyRealtors(shoot, reelsters, statuses) : []),
+    [shoot, reelsters, statuses],
   )
 
   const update = async (realtorId: string, status: AvailabilityStatus) => {
@@ -118,7 +118,7 @@ export default function SearchResults() {
 
       {results.length === 0 ? (
         <Card><CardContent className="p-10 text-center text-sm text-muted-foreground">
-          No active realtors with valid coordinates were found. Add coordinates in the Realtor Directory.
+          No active reelsters with valid coordinates were found. Add coordinates in the Realtor Directory.
         </CardContent></Card>
       ) : (
         <div className="scroll-area max-h-[65vh] space-y-3 overflow-y-auto pr-2">

@@ -101,7 +101,7 @@ export default function ImportExcel() {
             latitude: latitude?.toString() ?? '',
             longitude: longitude?.toString() ?? '',
             decision: mode === 'update' ? 'ready' : 'duplicate',
-            reason: mode === 'update' ? 'Existing realtor — will be updated.' : 'Phone number already exists.',
+            reason: mode === 'update' ? 'Existing reelster — will be updated.' : 'Phone number already exists.',
           })
           continue
         }
@@ -364,7 +364,7 @@ export default function ImportExcel() {
                 <Button variant="outline" className="ml-auto" onClick={handleDownloadRejected}><Download className="h-4 w-4" /> Download rejected CSV</Button>
               </div>
               {mode === 'replace' && (
-                <ErrorBanner message="Replace deletes every existing realtor before inserting the file. Existing data is not recoverable." />
+                <ErrorBanner message="Replace deletes every existing reelster before inserting the file. Existing data is not recoverable." />
               )}
               <Separator />
               <div className="hidden md:block">
@@ -425,7 +425,7 @@ export default function ImportExcel() {
                   {busy ? 'Saving…' : `Import ${counts.ready} record${counts.ready === 1 ? '' : 's'}`}
                 </Button>
                 <Button variant="destructive" onClick={() => setDeleteAll(true)}>
-                  {deleteAll ? 'Delete confirmed' : 'Delete all realtors'}
+                  {deleteAll ? 'Delete confirmed' : 'Delete all reelsters'}
                 </Button>
               </div>
             </CardContent>
@@ -434,17 +434,17 @@ export default function ImportExcel() {
           <ConfirmDialog
             open={deleteAll}
             onOpenChange={(open) => { if (!open) setDeleteAll(false) }}
-            title="Delete all realtors?"
-            description="This will permanently remove all realtor records from the directory. This cannot be undone."
+            title="Delete all reelsters?"
+            description="This will permanently remove all reelster records from the directory. This cannot be undone."
             confirmLabel="Delete all"
-            onConfirm={() => { removeAllRealtors(); setStep('upload'); setReview([]); setParsed(null); setError(''); setSummary('All realtors deleted.'); toast.success('All realtors deleted.') }}
+            onConfirm={() => { removeAllRealtors(); setStep('upload'); setReview([]); setParsed(null); setError(''); setSummary('All reelsters deleted.'); toast.success('All reelsters deleted.') }}
           />
 
           <ConfirmDialog
             open={replaceDialog}
             onOpenChange={setReplaceDialog}
             title="Replace the entire directory?"
-            description="All existing realtor records will be deleted before the imported records are saved. This cannot be undone."
+            description="All existing reelster records will be deleted before the imported records are saved. This cannot be undone."
             confirmLabel="I understand, replace"
             onConfirm={() => { setConfirmReplace(true); setReplaceDialog(false) }}
           />
