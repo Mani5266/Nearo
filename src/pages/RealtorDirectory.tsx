@@ -37,7 +37,7 @@ function RealtorActions({ realtor, onEdit, onToggle, onDelete }: {
 }
 
 export default function RealtorDirectory() {
-  const [realtors, setRealtors] = useState<Realtor[]>([])
+  const [reelsters, setReelsters] = useState<Realtor[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
@@ -50,9 +50,9 @@ export default function RealtorDirectory() {
   const load = async () => {
     setError('')
     try {
-      setRealtors(await fetchRealtors())
+      setReelsters(await fetchRealtors())
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load realtors.')
+      setError(err instanceof Error ? err.message : 'Could not load reelsters.')
     } finally {
       setLoading(false)
     }
@@ -62,22 +62,22 @@ export default function RealtorDirectory() {
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase()
-    return realtors.filter((realtor) => {
+    return reelsters.filter((realtor) => {
       const matchesSearch = !query || realtor.name.toLowerCase().includes(query) || realtor.phone.includes(query)
       const matchesFilter = filter === 'all' || (filter === 'active' ? realtor.is_active : !realtor.is_active)
       return matchesSearch && matchesFilter
     })
-  }, [realtors, search, filter])
+  }, [reelsters, search, filter])
 
   const handleDelete = async () => {
     if (!deleting) return
     try {
       await deleteRealtor(deleting.id)
-      toast.success('Realtor deleted.')
+      toast.success('Reelster deleted.')
       setDeleting(null)
       await load()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not delete the realtor.')
+      setError(err instanceof Error ? err.message : 'Could not delete the reelster.')
       setDeleting(null)
     }
   }
@@ -97,7 +97,7 @@ export default function RealtorDirectory() {
         is_active: !realtor.is_active,
         external_id: realtor.external_id,
       })
-      toast.success(realtor.is_active ? 'Realtor deactivated.' : 'Realtor activated.')
+      toast.success(realtor.is_active ? 'Reelster deactivated.' : 'Reelster activated.')
       await load()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update the realtor.')
@@ -114,10 +114,10 @@ export default function RealtorDirectory() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="eyebrow">Directory · {realtors.length}</p>
+          <p className="eyebrow">Reelsters · {reelsters.length}</p>
           <h1 className="mt-1 text-3xl">Realtors</h1>
         </div>
-        <Button onClick={() => { setEditing(null); setFormOpen(true) }}><Plus className="h-4 w-4" /> Add realtor</Button>
+          <Button onClick={() => { setEditing(null); setFormOpen(true) }}><Plus className="h-4 w-4" /> Add reelster</Button>
         <Button variant="destructive" onClick={() => setDeleteAll(true)}>
           {deleteAll ? 'Delete confirmed' : 'Delete all realtors'}
         </Button>
@@ -127,7 +127,7 @@ export default function RealtorDirectory() {
 
       <Card>
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <CardTitle>All realtors</CardTitle>
+          <CardTitle>All reelsters</CardTitle>
           <div className="flex flex-wrap gap-2">
             <Input className="w-full sm:w-56" placeholder="Search name or phone…" value={search} onChange={(e) => setSearch(e.target.value)} />
             <Select value={filter} onValueChange={setFilter}>
@@ -144,7 +144,7 @@ export default function RealtorDirectory() {
           {loading ? (
             <p className="py-8 text-center text-sm text-muted-foreground">Loading…</p>
           ) : filtered.length === 0 ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">No realtors match your filters. Add one manually or import an Excel file.</p>
+            <p className="py-8 text-center text-sm text-muted-foreground">No reelsters match your filters. Add one manually or import an Excel file.</p>
           ) : (
             <>
             <div className="hidden md:block">
