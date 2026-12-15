@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 const NAV = [
   { to: '/', label: 'Dashboard', icon: BarChart3, end: true },
   { to: '/shoots/new', label: 'New Shoot', icon: PlusCircle, end: false },
-  { to: '/realtors', label: 'Realtor Directory', icon: Users, end: false },
+  { to: '/realtors', label: 'Reelster Directory', icon: Users, end: false },
   { to: '/import', label: 'Import Excel', icon: FileSpreadsheet, end: false },
   { to: '/shoots', label: 'Shoot History', icon: History, end: true },
   { to: '/settings', label: 'Settings', icon: Settings, end: false },
