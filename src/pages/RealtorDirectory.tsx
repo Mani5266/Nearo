@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ErrorBanner } from '@/components/ErrorBanner'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { RealtorFormDialog } from '@/components/RealtorFormDialog'
-import { fetchRealtors, deleteRealtor, updateRealtor } from '@/services/realtorService'
+import { fetchRealtors, deleteRealtor, updateRealtor, removeAllRealtors } from '@/services/realtorService'
 import { formatDateOnly } from '@/lib/utils'
 import { hasValidCoordinates } from '@/lib/validation'
 import type { Realtor } from '@/types'
@@ -45,6 +45,7 @@ export default function RealtorDirectory() {
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<Realtor | null>(null)
   const [deleting, setDeleting] = useState<Realtor | null>(null)
+  const [deleteAll, setDeleteAll] = useState(false)
 
   const load = async () => {
     setError('')
@@ -103,6 +104,12 @@ export default function RealtorDirectory() {
     }
   }
 
+  const handleDeleteAll = async () => {
+    await removeAllRealtors()
+    await load()
+    toast.success('All realtors deleted.')
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -111,6 +118,9 @@ export default function RealtorDirectory() {
           <h1 className="mt-1 text-3xl">Realtors</h1>
         </div>
         <Button onClick={() => { setEditing(null); setFormOpen(true) }}><Plus className="h-4 w-4" /> Add realtor</Button>
+        <Button variant="destructive" onClick={() => setDeleteAll(true)}>
+          {deleteAll ? 'Delete confirmed' : 'Delete all realtors'}
+        </Button>
       </div>
 
       <ErrorBanner message={error} />
@@ -219,6 +229,14 @@ export default function RealtorDirectory() {
         description={`${deleting?.name ?? ''} will be removed from the directory. This cannot be undone.`}
         confirmLabel="Delete"
         onConfirm={() => void handleDelete()}
+      />
+      <ConfirmDialog
+        open={deleteAll}
+        onOpenChange={(open) => { if (!open) setDeleteAll(false) }}
+        title="Delete all realtors?"
+        description="All existing realtor records will be permanently removed from the directory. This cannot be undone."
+        confirmLabel="Delete all"
+        onConfirm={handleDeleteAll}
       />
     </div>
   )
