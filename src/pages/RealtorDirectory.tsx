@@ -29,7 +29,7 @@ function RealtorActions({ realtor, onEdit, onToggle, onDelete }: {
       <Button variant="ghost" size="icon" className="h-8 w-8" title={realtor.is_active ? 'Deactivate' : 'Activate'} aria-label={realtor.is_active ? 'Deactivate realtor' : 'Activate realtor'} onClick={onToggle}>
         <Power className="h-4 w-4" />
       </Button>
-      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" title="Delete" aria-label="Delete realtor" onClick={onDelete}>
+      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" title="Delete" aria-label="Delete reelster" onClick={onDelete}>
         <Trash2 className="h-4 w-4" />
       </Button>
     </div>
@@ -225,18 +225,18 @@ export default function RealtorDirectory() {
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(open) => { if (!open) setDeleting(null) }}
-        title="Delete this realtor?"
-        description={`${deleting?.name ?? ''} will be removed from the directory. This cannot be undone.`}
-        confirmLabel="Delete"
-        onConfirm={() => void handleDelete()}
+title="Delete this reelster?"
+description={`${deleting?.name ?? ''} will be removed from the directory. This cannot be undone.`}
+confirmLabel="Delete"
+onConfirm={() => void handleDelete()}
       />
       <ConfirmDialog
         open={deleteAll}
         onOpenChange={(open) => { if (!open) setDeleteAll(false) }}
-        title="Delete all realtors?"
-        description="All existing realtor records will be permanently removed from the directory. This cannot be undone."
-        confirmLabel="Delete all"
-        onConfirm={handleDeleteAll}
+title="Delete all reelsters?"
+description="All existing reelster records will be permanently removed from the directory. This cannot be undone."
+confirmLabel="Delete all"
+onConfirm={handleDeleteAll}
       />
     </div>
   )
