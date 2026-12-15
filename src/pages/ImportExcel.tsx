@@ -14,7 +14,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { OSM_ATTRIBUTION } from '@/lib/supabase'
 import { geocodeAddress, geocodeCacheKey } from '@/lib/geocoding'
 import { buildImportCandidates, guessColumnMapping, parseWorkbook, type ColumnMapping, type ImportField, type ParsedWorkbook } from '@/lib/excel-parser'
-import { cacheGeocode, fetchGeocodeCache, fetchRealtors, saveImportedRealtors, type ImportMode } from '@/services/realtorService'
+import { cacheGeocode, fetchGeocodeCache, fetchRealtors, removeAllRealtors, saveImportedRealtors, type ImportMode } from '@/services/realtorService'
 import { hasValidCoordinates, isValidLatitude, isValidLongitude, normalizePhone, parseCoordinate } from '@/lib/validation'
 import { downloadTextFile, toCsv } from '@/utils/csv'
 import type { ImportCandidate } from '@/types'
@@ -48,6 +48,7 @@ export default function ImportExcel() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [summary, setSummary] = useState('')
+  const [deleteAll, setDeleteAll] = useState(false)
 
   const counts = useMemo(() => ({
     total: review.length,
@@ -423,20 +424,32 @@ export default function ImportExcel() {
                 <Button className="w-full sm:w-auto" onClick={() => void handleImport()} disabled={busy || counts.ready === 0 || (mode === 'replace' && !confirmReplace)}>
                   {busy ? 'Saving…' : `Import ${counts.ready} record${counts.ready === 1 ? '' : 's'}`}
                 </Button>
+                <Button variant="destructive" onClick={() => setDeleteAll(true)}>
+                  {deleteAll ? 'Delete confirmed' : 'Delete all realtors'}
+                </Button>
               </div>
             </CardContent>
           </Card>
+
+          <ConfirmDialog
+            open={deleteAll}
+            onOpenChange={(open) => { if (!open) setDeleteAll(false) }}
+            title="Delete all realtors?"
+            description="This will permanently remove all realtor records from the directory. This cannot be undone."
+            confirmLabel="Delete all"
+            onConfirm={() => { removeAllRealtors(); setStep('upload'); setReview([]); setParsed(null); setError(''); setSummary('All realtors deleted.'); toast.success('All realtors deleted.') }}
+          />
+
+          <ConfirmDialog
+            open={replaceDialog}
+            onOpenChange={setReplaceDialog}
+            title="Replace the entire directory?"
+            description="All existing realtor records will be deleted before the imported records are saved. This cannot be undone."
+            confirmLabel="I understand, replace"
+            onConfirm={() => { setConfirmReplace(true); setReplaceDialog(false) }}
+          />
         </>
       )}
-
-      <ConfirmDialog
-        open={replaceDialog}
-        onOpenChange={setReplaceDialog}
-        title="Replace the entire directory?"
-        description="All existing realtor records will be deleted before the imported records are saved. This cannot be undone."
-        confirmLabel="I understand, replace"
-        onConfirm={() => { setConfirmReplace(true); setReplaceDialog(false) }}
-      />
     </div>
   )
 }

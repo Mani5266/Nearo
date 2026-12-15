@@ -58,3 +58,8 @@ export async function cacheGeocode(entry: Omit<GeocodeCacheEntry, 'created_at'>)
   const { error } = await supabase.from('geocode_cache').upsert(entry, { onConflict: 'query' })
   if (error) throw new Error(friendlyError(error))
 }
+
+export async function removeAllRealtors(): Promise<void> {
+  const { error } = await supabase.from('realtors').delete().neq('id', '00000000-0000-0000-0000-000000000000')
+  if (error) throw new Error(friendlyError(error))
+}

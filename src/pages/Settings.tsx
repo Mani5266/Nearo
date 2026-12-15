@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { useAuth } from '@/hooks/useAuth'
 import { isSupabaseConfigured, OSM_ATTRIBUTION } from '@/lib/supabase'
@@ -9,6 +11,8 @@ const GEOCODER = import.meta.env.VITE_GEOCODER_URL || 'https://nominatim.openstr
 
 export default function Settings() {
   const { user, signOut } = useAuth()
+
+  const [mode, setMode] = useState<'add' | 'update' | 'replace'>('add')
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -54,6 +58,28 @@ export default function Settings() {
             <div className="font-medium">Distance method</div>
             <div className="text-xs text-muted-foreground">Haversine formula, Earth radius 6371 km. Straight-line distance, not road distance.</div>
           </div>
+          <Separator />
+          <div className="space-y-1 text-sm">
+            <div className="font-medium">Import mode</div>
+            <div className="text-xs text-muted-foreground">{mode === 'add' ? 'Add new records' : mode === 'update' ? 'Update by phone' : 'Replace entire directory'}</div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Import mode default</CardTitle>
+          <CardDescription>Default mode when importing Excel files</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <Select value={mode} onValueChange={(value) => setMode(value as 'add' | 'update' | 'replace')}>
+            <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="add">Add new records</SelectItem>
+              <SelectItem value="update">Update by phone / external ID</SelectItem>
+              <SelectItem value="replace">Replace entire directory</SelectItem>
+            </SelectContent>
+          </Select>
         </CardContent>
       </Card>
 
